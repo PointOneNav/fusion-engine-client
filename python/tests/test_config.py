@@ -1,7 +1,7 @@
 import pytest
 from fusion_engine_client.messages import (
     AppliedSpeedType, ConfigurationSource, ConfigResponseMessage, ConfigType,
-    InterfaceBaudRateConfig, ConfigResponseMessage, ConfigType, ConfigurationSource, DeviceCourseOrientationConfig,
+    InterfaceBaudRateConfig, ConfigResponseMessage, ConfigType, ConfigurationSource, DeviceCoarseOrientationConfig,
     Direction, EnabledGNSSFrequencyBandsConfig,EnabledGNSSSystemsConfig, FrequencyBand, FrequencyBandMask,
     GetConfigMessage, GNSSLeverArmConfig, HardwareTickConfig, IonoDelayModel, IonosphereConfig,
     InterfaceConfigSubmessage, InterfaceID, InterfaceConfigType, InvalidConfig, MessageRate, MessageRateResponse,
@@ -20,7 +20,7 @@ logging.getLogger('point_one').setLevel(logging.DEBUG)
 def test_set_config():
     BASE_SIZE = 8
 
-    set_msg = SetConfigMessage(DeviceCourseOrientationConfig(Direction.BACKWARD, Direction.DOWN))
+    set_msg = SetConfigMessage(DeviceCoarseOrientationConfig(Direction.BACKWARD, Direction.DOWN))
     assert len(set_msg.pack()) == BASE_SIZE + 4
 
     set_msg = SetConfigMessage(VehicleDetailsConfig(VehicleModel.LEXUS_CT200H, 1, 2, 3))
