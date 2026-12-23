@@ -906,7 +906,7 @@ class ProfilingMask(_conf_gen.IntegerVal):
 
 
 @_conf_gen.create_config_class(ConfigType.DEVICE_COARSE_ORIENTATION, _conf_gen.CoarseOrientationConstruct)
-class DeviceCourseOrientationConfig(_conf_gen.CoarseOrientation):
+class DeviceCoarseOrientationConfig(_conf_gen.CoarseOrientation):
     """!
     @brief The orientation of a device with respect to the vehicle body axes.
 
@@ -921,6 +921,9 @@ class DeviceCourseOrientationConfig(_conf_gen.CoarseOrientation):
       trunk)
     """
     pass
+
+# Alias for backwards compatibility with the original, misspelled class name.
+DeviceCourseOrientationConfig = DeviceCoarseOrientationConfig
 
 
 @_conf_gen.create_config_class(ConfigType.VEHICLE_DETAILS, _conf_gen.VehicleDetailsConstruct)
@@ -1079,7 +1082,7 @@ class SetConfigMessage(MessagePayload):
     set_config = SetConfigMessage(DeviceLeverArmConfig(1.1, 0, 1.2))
 
     # A message for setting the device coarse orientation to the default values.
-    set_config = SetConfigMessage(DeviceCourseOrientationConfig())
+    set_config = SetConfigMessage(DeviceCoarseOrientationConfig())
     ```
     """
     MESSAGE_TYPE = MessageType.SET_CONFIG
